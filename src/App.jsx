@@ -1,160 +1,3 @@
-// // App.jsx
-// import { useState } from "react";
-// import You from "../src/assets/img/you.png";
-// import Insta from "../src/assets/img/insta.png";
-// import Tiktok from "../src/assets/img/tiktok.png";
-// import Twitter from "../src/assets/img/twitter.png";
-// import Netlify from "../src/assets/img/netlify.png";
-// import Spotfy from "../src/assets/img/spotfy.png";
-// import Discord from "../src/assets/img/discord.png";
-// import Tesla from "../src/assets/img/tesla.png";
-
-// const data = [
-//   {
-//     id: 1,
-//     platform: "YouTube",
-//     title: "Lorem ipsum",
-//     creator: "James Gouse",
-//     date: "1 week ago",
-//     views: "15K",
-//     img: You,
-//   },
-//   {
-//     id: 2,
-//     platform: "Instagram",
-//     title: "Lorem ipsum",
-//     creator: "Alan Cooper",
-//     date: "1 week ago",
-//     views: "15K",
-//     img: Insta,
-//   },
-//   {
-//     id: 3,
-//     platform: "TikTok",
-//     title: "Lorem ipsum",
-//     creator: "Marcus Levin",
-//     date: "1 week ago",
-//     views: "15K",
-//     img: Tiktok,
-//   },
-//   {
-//     id: 4,
-//     platform: "Netflix",
-//     title: "Lorem ipsum",
-//     creator: "Alexis Sears",
-//     date: "1 week ago",
-//     views: "15K",
-//     img: Twitter,
-//   },
-//   {
-//     id: 5,
-//     platform: "Twitter",
-//     title: "Lorem ipsum",
-//     creator: "Jesica Lambert",
-//     date: "1 week ago",
-//     views: "15K",
-//     img: Netlify,
-//   },
-//   {
-//     id: 6,
-//     platform: "Spotify",
-//     title: "Lorem ipsum",
-//     creator: "Anna White",
-//     date: "1 week ago",
-//     views: "15K",
-//     img: Spotfy,
-//   },
-//   {
-//     id: 7,
-//     platform: "Discord",
-//     title: "Lorem ipsum",
-//     creator: "Skylar Dias",
-//     date: "1 week ago",
-//     views: "15K",
-//     img: Discord,
-//   },
-//   {
-//     id: 8,
-//     platform: "Tesla",
-//     title: "Lorem ipsum",
-//     creator: "James Gouse",
-//     date: "1 week ago",
-//     views: "15K",
-//     img: Tesla,
-//   },
-// ];
-
-// export default function App() {
-//   const [filter, setFilter] = useState("All");
-
-//   const platforms = [
-//     "All",
-//     "YouTube",
-//     "Instagram",
-//     "TikTok",
-//     "Netflix",
-//     "Twitter",
-//     "Spotify",
-//     "Discord",
-//     "Tesla",
-//   ];
-
-//   const filteredData =
-//     filter === "All" ? data : data.filter((item) => item.platform === filter);
-
-//   const handleClick = (item) => {
-//     window.open("", "_blank", "width=400,height=400,left=200,top=200").document
-//       .write(`
-//       <h1>${item.platform}</h1>
-//       <p><b>Title:</b> ${item.title}</p>
-//       <p><b>Creator:</b> ${item.creator}</p>
-//       <p><b>Date:</b> ${item.date}</p>
-//       <p><b>Views:</b> ${item.views}</p>
-//       <img src="${item.img}" style="width:200px"/>
-//     `);
-//   };
-
-//   return (
-//     <div className="p-4 bg-gray-900 min-h-screen text-white">
-//       {/* Filter buttons */}
-//       <div className="flex overflow-x-auto space-x-2 mb-4">
-//         {platforms.map((p) => (
-//           <button
-//             key={p}
-//             className={`px-4 py-2 rounded-full ${
-//               filter === p ? "bg-blue-500" : "bg-gray-700"
-//             } whitespace-nowrap`}
-//             onClick={() => setFilter(p)}
-//           >
-//             {p}
-//           </button>
-//         ))}
-//       </div>
-
-//       {/* Grid of cards */}
-//       <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-//         {filteredData.map((item) => (
-//           <div
-//             key={item.id}
-//             className="bg-gray-800 rounded-lg p-2 cursor-pointer hover:scale-105 transition-transform"
-//             onClick={() => handleClick(item)}
-//           >
-//             <img
-//               src={item.img}
-//               className="w-full h-40 object-contain rounded"
-//             />
-//             <p className="mt-2 text-sm">{item.title}</p>
-//             <p className="text-xs text-gray-400">{item.creator}</p>
-//             <p className="text-xs text-gray-500">
-//               {item.views} Views · {item.date}
-//             </p>
-//           </div>
-//         ))}
-//       </div>
-//     </div>
-//   );
-// }
-
 import React, { useState } from "react";
 
 import { AiFillHome, AiOutlineCompass } from "react-icons/ai";
@@ -180,18 +23,6 @@ import Discord from "../src/assets/img/discord.png";
 import Tesla from "../src/assets/img/tesla.png";
 
 const App = () => {
-  // const menuItems = [
-  //   "Home",
-  //   "Explore",
-  //   "Subscriptions",
-  //   "Originals",
-  //   "YouTube Music",
-  //   "Library",
-  //   "History",
-  //   "Your Videos",
-  //   "Watch Later",
-  //   "Liked Videos",
-  // ];
 
   const menuItems = [
     { name: "Home", icon: <AiFillHome size={20} /> },
@@ -354,7 +185,7 @@ const App = () => {
 
   return (
     <div className="flex min-h-screen bg-neutral-900 text-white">
-      {/* Sidebar */}
+      
       <aside className="hidden md:flex flex-col w-60 border-r border-neutral-800 p-4 space-y-4">
         <div className="flex items-center gap-2 mb-6">
           <div>
@@ -384,9 +215,9 @@ const App = () => {
         ))}
       </aside>
 
-      {/* Main */}
+      
       <div className="flex-1 flex flex-col">
-        {/* Navbar */}
+        
         <header className="flex items-center justify-between px-6 py-3 border-b border-neutral-800 sticky top-0 bg-neutral-900 z-20">
           <div className="flex-1 flex items-center justify-center gap-4">
             <div className="flex items-center w-full max-w-lg bg-neutral-800 rounded-full overflow-hidden">
@@ -476,7 +307,7 @@ const App = () => {
           </div>
         </header>
 
-        {/* Filter Bar */}
+        
         <div className="flex gap-2 overflow-x-auto px-6 py-3 border-b border-neutral-800 scrollbar-hide">
           {["All", "YouTube", "Instagram", "Twitter", "TikTok", "Netflix", "Spotify", "Discord", "Tesla"].map((item) => (
             <button
@@ -493,7 +324,7 @@ const App = () => {
           ))}
         </div>
 
-        {/* Video Grid */}
+        
         <main className="grid gap-6 p-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((site) => (
             <div
@@ -529,7 +360,7 @@ const App = () => {
         </main>
       </div>
 
-      {/* Modal */}
+      
       {selected && (
         <div
           className="fixed inset-0 bg-black/70 flex items-center justify-center z-50"
