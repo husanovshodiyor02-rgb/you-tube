@@ -28,7 +28,7 @@ const LoginPage = ({ onLogin }) => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [isRegister, setIsRegister] = useState(false);
-  const [users, setUsers] = useState([{ username: "admin", password: "1234" }]);
+  const [users, setUsers] = useState([{ username: "Shodiyor", password: "1234567" }]);
 
   const handleLogin = () => {
     const user = users.find(
