@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 
+
 import { AiFillHome, AiOutlineCompass } from "react-icons/ai";
 import {
   MdSubscriptions,
@@ -22,7 +23,78 @@ import Spotfy from "../src/assets/img/spotfy.png";
 import Discord from "../src/assets/img/discord.png";
 import Tesla from "../src/assets/img/tesla.png";
 
+
+const LoginPage = ({ onLogin }) => {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [isRegister, setIsRegister] = useState(false);
+  const [users, setUsers] = useState([{ username: "admin", password: "1234" }]);
+
+  const handleLogin = () => {
+    const user = users.find(
+      (u) => u.username === username && u.password === password
+    );
+    if (user) {
+      onLogin();
+    } else {
+      alert("Username yoki parol xato!");
+    }
+  };
+
+  const handleRegister = () => {
+    if (username && password) {
+      setUsers([...users, { username, password }]);
+      alert("Ro'yxatdan muvaffaqiyatli o'tdingiz!");
+      setIsRegister(false);
+    } else {
+      alert("Username va parolni kiriting!");
+    }
+  };
+
+  return (
+    <div className="flex items-center justify-center min-h-screen bg-gradient-to-r from-purple-800 to-pink-600">
+      <div className="bg-neutral-900 p-10 rounded-3xl shadow-2xl w-96">
+        <h2 className="text-3xl font-bold text-center mb-6 text-white">
+          {isRegister ? "Register" : "Login"}
+        </h2>
+        <input
+          type="text"
+          placeholder="Username"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          className="w-full p-3 rounded-lg mb-4 bg-neutral-800 text-white outline-none focus:ring-2 focus:ring-purple-500"
+        />
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          className="w-full p-3 rounded-lg mb-6 bg-neutral-800 text-white outline-none focus:ring-2 focus:ring-purple-500"
+        />
+        <button
+          onClick={isRegister ? handleRegister : handleLogin}
+          className="w-full bg-green-600 p-3 rounded-lg hover:bg-green-700 transition mb-3"
+        >
+          {isRegister ? "Register" : "Login"}
+        </button>
+        <p
+          className="text-center text-sm text-purple-400 cursor-pointer"
+          onClick={() => setIsRegister(!isRegister)}
+        >
+          {isRegister ? "Back to Login" : "Don't have an account? Register"}
+        </p>
+      </div>
+    </div>
+  );
+};
+
+
 const App = () => {
+ const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [filter, setFilter] = useState("All");
+  const [selected, setSelected] = useState(null);
+
+  if (!isLoggedIn) return <LoginPage onLogin={() => setIsLoggedIn(true)} />;
 
   const menuItems = [
     { name: "Home", icon: <AiFillHome size={20} /> },
@@ -176,9 +248,6 @@ const App = () => {
       img: Netflix,
     },
   ];
-
-  const [filter, setFilter] = useState("All");
-  const [selected, setSelected] = useState(null);
 
   const filtered =
     filter === "All" ? sites : sites.filter((s) => s.name === filter);
